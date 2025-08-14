@@ -1,0 +1,13 @@
+{
+  "permissions": {
+    "allow": [
+      "mcp__archon__perform_rag_query",
+      "mcp__archon__manage_project",
+      "mcp__archon__manage_document",
+      "mcp__archon__manage_task",
+      "Bash(mkdir:*)",
+      "mcp__archon__search_code_examples"
+    ],
+    "deny": []
+  }
+}

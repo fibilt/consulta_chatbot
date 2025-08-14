@@ -1,0 +1,30 @@
+version: '3.8'
+
+services:
+  ana-olivares-chatbot:
+    build: .
+    container_name: ana-olivares-assistant
+    ports:
+      - "8503:8501"
+    environment:
+      - STREAMLIT_SERVER_HEADLESS=true
+      - STREAMLIT_SERVER_ENABLE_CORS=false
+      - STREAMLIT_SERVER_ENABLE_XSRF_PROTECTION=false
+    volumes:
+      # Mount secrets file (create locally first)
+      - ./.streamlit/secrets.toml:/app/.streamlit/secrets.toml:ro
+      # Optional: Mount for development
+      # - ./app.py:/app/app.py:ro
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:8501/_stcore/health"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 40s
+    networks:
+      - chatbot-network
+
+networks:
+  chatbot-network:
+    driver: bridge

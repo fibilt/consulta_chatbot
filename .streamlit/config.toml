@@ -1,0 +1,12 @@
+[theme]
+# Modern gradient background
+backgroundColor = "#1a1a2e"
+
+# Card/container background  
+secondaryBackgroundColor = "#16213e"
+
+# Text color - light for dark theme
+textColor = "#eee"
+
+# Modern accent color - teal/cyan
+primaryColor = "#00d4aa"

@@ -1,0 +1,38 @@
+# Production Docker Compose for Raspberry Pi
+version: '3.8'
+
+services:
+  ana-olivares-chatbot:
+    build: .
+    container_name: ana-olivares-production
+    ports:
+      - "8503:8501"  # Map to port 8503 for production
+    environment:
+      - STREAMLIT_SERVER_HEADLESS=true
+      - STREAMLIT_SERVER_ENABLE_CORS=false
+      - STREAMLIT_SERVER_ENABLE_XSRF_PROTECTION=false
+      - STREAMLIT_BROWSER_GATHER_USAGE_STATS=false
+    volumes:
+      - ./.streamlit/secrets.toml:/app/.streamlit/secrets.toml:ro
+      - chatbot-logs:/app/logs
+    restart: always
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:8501/_stcore/health"]
+      interval: 30s
+      timeout: 10s
+      retries: 5
+      start_period: 60s
+    networks:
+      - production-network
+    logging:
+      driver: "json-file"
+      options:
+        max-size: "10m"
+        max-file: "3"
+
+volumes:
+  chatbot-logs:
+
+networks:
+  production-network:
+    driver: bridge
