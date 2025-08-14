@@ -15,22 +15,14 @@ def check_authentication():
 
 def login_form():
     """Display login form"""
-    st.markdown("""
-    <div style="display: flex; justify-content: center; align-items: center; height: 60vh;">
-        <div style="background: rgba(255, 255, 255, 0.1); backdrop-filter: blur(20px); 
-                    border-radius: 20px; padding: 3rem; border: 1px solid rgba(255, 255, 255, 0.2);
-                    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3); max-width: 400px; width: 100%;
-                    text-align: center;">
-            <h2 style="color: #00d4aa; margin-bottom: 2rem;">🔐 Login</h2>
-        </div>
-    </div>
-    """, unsafe_allow_html=True)
+    # Add some top spacing
+    st.markdown("<div style='margin-top: 10vh;'></div>", unsafe_allow_html=True)
     
     col1, col2, col3 = st.columns([1, 2, 1])
     
     with col2:
         with st.form("login_form"):
-            st.markdown("### Acceso al Sistema")
+            st.markdown("### 🔐 Acceso al Sistema")
             username = st.text_input("👤 Usuario", placeholder="Ingresa tu usuario")
             password = st.text_input("🔑 Contraseña", type="password", placeholder="Ingresa tu contraseña")
             login_button = st.form_submit_button("🚀 Ingresar", use_container_width=True)
